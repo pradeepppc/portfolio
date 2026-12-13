@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-obsidian: #05070b;
+    --bg-surface: #0b1019;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --accent-cyan: #22d3ee;
+    --accent-emerald: #34d399;
+    --accent-amber: #fbbf24;
+  }
+
+  html {
+    background-color: var(--bg-obsidian);
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 85% 20%, rgba(52, 211, 153, 0.06), transparent);
+  }
+
+  ::selection {
+    background-color: rgba(34, 211, 238, 0.28);
+    color: #ecfeff;
+  }
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #05070b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.5);
+}
+
+/* Subtle architectural dot grid */
+.bg-lab-grid {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+}
+
+/* Native dialog styling */
+dialog.lab-dialog {
+  background: transparent;
+  padding: 0;
+  max-width: min(92vw, 48rem);
+  width: 100%;
+  margin: auto;
+  border: none;
+  color: inherit;
+  overflow: visible;
+}
+
+dialog.lab-dialog::backdrop {
+  background: rgba(3, 5, 9, 0.78);
+  backdrop-filter: blur(10px);
+}
+
+/* Spotlight hover card border effect */
+.spotlight-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(15, 23, 38, 0.72) 0%, rgba(9, 13, 22, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.spotlight-card:hover {
+  border-color: rgba(34, 211, 238, 0.35);
+  box-shadow: 0 20px 50px -24px rgba(34, 211, 238, 0.25);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
